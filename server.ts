@@ -4,6 +4,9 @@ const server = Bun.serve({
   port,
   fetch(req) {
     const { pathname } = new URL(req.url);
+    if (pathname === "/health") {
+      return Response.json({ ok: true });
+    }
     if (pathname === "/") {
       return new Response("toy-ok", { headers: { "content-type": "text/plain" } });
     }
